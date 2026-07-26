@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposal 💖</title>
+  
+  <!-- Heart Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💖</text></svg>">
+  
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="A special romantic proposal created with love for Iqra.">
+  <meta name="theme-color" content="#f472b6">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --bg-start: #fff0f3;
+      --bg-mid: #ffe4e6;
+      --bg-end: #fbcfe8;
+      --primary-rose: #e11d48;
+      --primary-pink: #f472b6;
+      --deep-plum: #4c1d95;
+      --text-dark: #2d1537;
+      --text-muted: #6b7280;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 20px 40px rgba(225, 29, 72, 0.12), 0 8px 16px rgba(76, 29, 149, 0.06);
+      --card-radius: 28px;
+      --btn-radius: 9999px;
+      --font-cursive: 'Great Vibes', cursive;
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-body);
+      color: var(--text-dark);
+      background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%);
+      background-attachment: fixed;
+    }
+
+    /* ==========================================================================
+       2. CANVAS BACKGROUND & CONFETTI
+       ========================================================================== */
+    #bg-canvas, #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+    }
+    #bg-canvas { z-index: 0; }
+    #confetti-canvas { z-index: 999; }
+
+    /* ==========================================================================
+       3. MAIN LAYOUT & GLASS CONTAINER
+       ========================================================================== */
+    .app-container {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--card-radius);
+      width: 100%;
+      max-width: 580px;
+      padding: 40px 32px;
+      text-align: center;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Screen Transitions */
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .screen.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Progress Indicator */
+    .progress-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(225, 29, 72, 0.2);
+      transition: var(--transition-smooth);
+    }
+
+    .step-dot.active {
+      background: var(--primary-rose);
+      width: 28px;
+      border-radius: 10px;
+    }
+
+    /* ==========================================================================
+       4. TYPOGRAPHY & DECORATIVE STYLES
+       ========================================================================== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      background: rgba(225, 29, 72, 0.1);
+      border: 1px solid rgba(225, 29, 72, 0.2);
+      color: var(--primary-rose);
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    .stylish-title {
+      font-family: var(--font-cursive);
+      font-size: 3.8rem;
+      line-height: 1.1;
+      color: var(--primary-rose);
+      margin-bottom: 12px;
+      text-shadow: 2px 4px 12px rgba(225, 29, 72, 0.15);
+      animation: floatTitle 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatTitle {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-4px); }
+    }
+
+    .heading-serif {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      color: var(--deep-plum);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .subhead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       5. BUTTONS & CHIPS
+       ========================================================================== */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      min-height: 70px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: var(--btn-radius);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-yes, .btn-primary {
+      background: linear-gradient(135deg, #e11d48 0%, #db2777 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.35);
+    }
+
+    .btn-yes:hover, .btn-primary:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 15px 30px rgba(225, 29, 72, 0.45);
+    }
+
+    .btn-primary:disabled {
+      background: #cbd5e1;
+      color: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-no {
+      background: #ffffff;
+      color: #64748b;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      position: relative;
+      z-index: 9999;
+      transition: left 0.08s ease-out, top 0.08s ease-out;
+      will-change: left, top;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--deep-plum);
+      border: 1px solid rgba(76, 29, 149, 0.2);
+      box-shadow: 0 6px 16px rgba(76, 29, 149, 0.08);
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp:hover {
+      background: #20bd5a;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary-rose);
+      border: 1.5px solid var(--primary-rose);
+    }
+
+    /* Chips Selector */
+    .chips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin: 20px 0 28px 0;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 1.5px solid #f1f5f9;
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+
+    .chip .chip-icon {
+      font-size: 1.6rem;
+    }
+
+    .chip:hover {
+      border-color: var(--primary-pink);
+      transform: translateY(-2px);
+      background: #fff5f7;
+    }
+
+    .chip.selected {
+      background: linear-gradient(135deg, #fff0f3 0%, #ffe4e6 100%);
+      border-color: var(--primary-rose);
+      color: var(--primary-rose);
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.15);
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    /* ==========================================================================
+       6. FORM INPUTS & TEXTAREA
+       ========================================================================== */
+    .form-group {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--deep-plum);
+      margin-bottom: 8px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: var(--transition-smooth);
+    }
+
+    .input-field:focus {
+      border-color: var(--primary-rose);
+      box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.1);
+    }
+
+    textarea.input-field {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    /* ==========================================================================
+       7. MODAL OVERLAY (CONGRATULATIONS)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(45, 21, 55, 0.4);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 500;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 36px 28px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+      transform: scale(0.85) translateY(20px);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .modal-backdrop.active .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-icon {
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+      animation: bounceHeart 1.5s infinite;
+    }
+
+    @keyframes bounceHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    /* ==========================================================================
+       8. FLIP CARDS (REASONS WHY YOU'RE SPECIAL)
+       ========================================================================== */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .flip-card {
+      background-color: transparent;
+      height: 130px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .flip-card-front {
+      background: #ffffff;
+      border: 1.5px solid #ffe4e6;
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.06);
+      color: var(--deep-plum);
+    }
+
+    .flip-card-front .card-emoji {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .flip-card-front span {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .flip-card-back {
+      background: linear-gradient(135deg, var(--deep-plum) 0%, #6b21a8 100%);
+      color: #ffffff;
+      transform: rotateY(180deg);
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       9. DATE TICKET PASS SUMMARY
+       ========================================================================== */
+    .ticket-card {
+      background: #ffffff;
+      border-radius: 24px;
+      border: 2px dashed #f472b6;
+      padding: 24px;
+      text-align: left;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(225, 29, 72, 0.1);
+      margin: 20px 0 28px 0;
+      overflow: hidden;
+    }
+
+    .ticket-card::before, .ticket-card::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      background: var(--bg-mid);
+      border-radius: 50%;
+      transform: translateY(-50%);
+    }
+
+    .ticket-card::before { left: -12px; }
+    .ticket-card::after { right: -12px; }
+
+    .ticket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .ticket-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary-rose);
+    }
+
+    .ticket-stamp {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      background: #dcfce7;
+      color: #166534;
+      border-radius: 8px;
+    }
+
+    .ticket-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .ticket-icon {
+      font-size: 1.3rem;
+      width: 32px;
+      height: 32px;
+      background: #fff0f3;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ticket-info label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .ticket-info span {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .ticket-footer-note {
+      font-family: var(--font-cursive);
+      font-size: 1.8rem;
+      color: var(--primary-rose);
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    /* Floating Dodge Toast */
+    .dodge-toast {
+      position: fixed;
+      padding: 8px 16px;
+      background: rgba(45, 21, 55, 0.9);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: 99px;
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .dodge-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pending Dates Dashboard Styles */
+    .pending-card {
+      background: #ffffff;
+      border: 1.5px solid #ffe4e6;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.06);
+      transition: var(--transition-smooth);
+    }
+
+    .pending-card:hover {
+      border-color: var(--primary-pink);
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.12);
+    }
+
+    .pending-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed #f1f5f9;
+      padding-bottom: 8px;
+    }
+
+    .pending-date-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--deep-plum);
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-completed {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .pending-info-line {
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .pending-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 99px;
+    }
+
+    /* Responsive Queries */
+    @media (max-width: 480px) {
+      .glass-card {
+        padding: 28px 20px;
+      }
+      .stylish-title {
+        font-size: 3rem;
+      }
+      .heading-serif {
+        font-size: 1.6rem;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .flip-grid {
+        grid-template-columns: 1fr;
+      }
+      .chips-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Canvas Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Celebration Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Toast for Dodge Attempts -->
+  <div id="dodge-toast" class="dodge-toast">Nice try, Iqra! 😉</div>
+
+  <div class="app-container">
+    <div class="glass-card">
+
+      <!-- Step Indicator -->
+      <div class="progress-bar">
+        <div class="step-dot active" id="dot-1"></div>
+        <div class="step-dot" id="dot-2"></div>
+        <div class="step-dot" id="dot-3"></div>
+        <div class="step-dot" id="dot-4"></div>
+        <div class="step-dot" id="dot-5"></div>
+      </div>
+
+      <!-- ===================================================================
+           SCREEN 1: THE PROPOSAL
+           =================================================================== -->
+      <div class="screen active" id="screen-1">
+        <div class="badge">💖 A Special Question</div>
+        <h1 class="stylish-title">Iqra, will you be my girlfriend?</h1>
+        <p class="subhead">You bring so much magic into my life. Every day with you is my favorite day. Will you make me the happiest person and be mine?</p>
+
+        <div class="btn-group" id="proposal-btn-group">
+          <button class="btn btn-yes" id="yes-btn">Yes, I'd love to! 💖</button>
+          <button class="btn btn-no" id="no-btn">No 😜</button>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           SCREEN 2: DATE DETAILS
+           =================================================================== -->
+      <div class="screen" id="screen-2">
+        <div class="badge">🌹 Step 1 of 3</div>
+        <h2 class="heading-serif">Yay! Let's plan our first date, Iqra 💕</h2>
+        <p class="subhead" style="margin-bottom: 20px;">Pick a date, time, and where you'd love to go!</p>
+
+        <div class="form-row">
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" for="date-input">📅 Select Date</label>
+            <input type="date" id="date-input" class="input-field">
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" for="time-input">⏰ Select Time</label>
+            <input type="time" id="time-input" class="input-field" value="19:00">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">📍 Choose Where to Go</label>
+          <div class="chips-grid" id="place-chips">
+            <div class="chip" data-value="Fine Dining 🍽️">
+              <span class="chip-icon">🍽️</span>
+              <span>Dinner</span>
+            </div>
+            <div class="chip" data-value="Movie Night 🍿">
+              <span class="chip-icon">🍿</span>
+              <span>Movie</span>
+            </div>
+            <div class="chip" data-value="Cozy Cafe ☕">
+              <span class="chip-icon">☕</span>
+              <span>Cafe</span>
+            </div>
+            <div class="chip" data-value="Scenic Long Drive 🚗">
+              <span class="chip-icon">🚗</span>
+              <span>Long Drive</span>
+            </div>
+            <div class="chip" data-value="Walk in the Park 🌸">
+              <span class="chip-icon">🌸</span>
+              <span>Park Walk</span>
+            </div>
+            <div class="chip" data-value="Sunset & Drinks 🍷">
+              <span class="chip-icon">🍷</span>
+              <span>Sunset & Wine</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="confirm-plan-btn" class="btn btn-primary" style="width: 100%;" disabled>Confirm the Plan ✨</button>
+      </div>
+
+      <!-- ===================================================================
+           SCREEN 3: PREFERENCES & VIBE
+           =================================================================== -->
+      <div class="screen" id="screen-3">
+        <div class="badge">✨ Step 2 of 3</div>
+        <h2 class="heading-serif">Almost done, Iqra ✨</h2>
+        <p class="subhead" style="margin-bottom: 20px;">What vibe are you feeling for our special date?</p>
+
+        <div class="form-group">
+          <label class="form-label">✨ Pick a Vibe</label>
+          <div class="chips-grid" id="vibe-chips">
+            <div class="chip" data-value="Chill & Cozy ☕">
+              <span class="chip-icon">☕</span>
+              <span>Chill & Cozy</span>
+            </div>
+            <div class="chip" data-value="Fun & Adventurous 🎡">
+              <span class="chip-icon">🎡</span>
+              <span>Fun & Adventurous</span>
+            </div>
+            <div class="chip" data-value="Romantic & Quiet 🕯️">
+              <span class="chip-icon">🕯️</span>
+              <span>Romantic & Quiet</span>
+            </div>
+            <div class="chip" data-value="Energetic & Festive 💃">
+              <span class="chip-icon">💃</span>
+              <span>Festive Mood</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="notes-input">💌 Anything special I should plan for you?</label>
+          <textarea id="notes-input" class="input-field" placeholder="Tell me your favorite flowers, chocolates, or quiet music preferences..."></textarea>
+        </div>
+
+        <button id="to-reasons-btn" class="btn btn-primary" style="width: 100%;" disabled>Continue ➔</button>
+      </div>
+
+      <!-- ===================================================================
+           SCREEN 4: REASONS WHY I CHOOSE YOU (FLIP CARDS)
+           =================================================================== -->
+      <div class="screen" id="screen-4">
+        <div class="badge">💌 A Little Extra Surprise</div>
+        <h2 class="heading-serif">Why You're So Special, Iqra 💖</h2>
+        <p class="subhead" style="margin-bottom: 16px;">Tap each card to flip and discover a note...</p>
+
+        <div class="flip-grid">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="card-emoji">😊</span>
+                <span>Your Smile</span>
+              </div>
+              <div class="flip-card-back">
+                It lights up my darkest days and instantly makes everything feel right.
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="card-emoji">💖</span>
+                <span>Your Kindness</span>
+              </div>
+              <div class="flip-card-back">
+                The genuine warmth and love you show everyone inspires me daily.
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="card-emoji">😂</span>
+                <span>Your Laugh</span>
+              </div>
+              <div class="flip-card-back">
+                My absolute favorite sound in the world. I want to hear it forever.
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="card-emoji">🌟</span>
+                <span>Our Future</span>
+              </div>
+              <div class="flip-card-back">
+                Every tomorrow is brighter because I get to share it with you, Iqra.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="to-summary-btn" class="btn btn-yes" style="width: 100%;">View Our Official Date Pass 🎟️</button>
+      </div>
+
+      <!-- ===================================================================
+           SCREEN 5: FINAL SUMMARY & TICKET PASS
+           =================================================================== -->
+      <div class="screen" id="screen-5">
+        <div class="badge">🎉 OFFICIAL DATE RESERVATION</div>
+        <h2 class="heading-serif">It's official, Iqra 💖</h2>
+        <p class="subhead" style="margin-bottom: 12px;">Here is your VIP Date Pass ticket!</p>
+
+        <div class="ticket-card" id="ticket-pass">
+          <div class="ticket-header">
+            <span class="ticket-title">Iqra & Me • VIP Date Pass</span>
+            <span class="ticket-stamp">CONFIRMED</span>
+          </div>
+
+          <div class="ticket-row">
+            <div class="ticket-icon">📅</div>
+            <div class="ticket-info">
+              <label>Date</label>
+              <span id="sum-date">Saturday, Aug 2, 2026</span>
+            </div>
+          </div>
+
+          <div class="ticket-row">
+            <div class="ticket-icon">⏰</div>
+            <div class="ticket-info">
+              <label>Time</label>
+              <span id="sum-time">07:00 PM</span>
+            </div>
+          </div>
+
+          <div class="ticket-row">
+            <div class="ticket-icon">📍</div>
+            <div class="ticket-info">
+              <label>Destination</label>
+              <span id="sum-place">Fine Dining 🍽️</span>
+            </div>
+          </div>
+
+          <div class="ticket-row">
+            <div class="ticket-icon">✨</div>
+            <div class="ticket-info">
+              <label>Vibe</label>
+              <span id="sum-vibe">Romantic & Quiet 🕯️</span>
+            </div>
+          </div>
+
+          <div class="ticket-row" id="sum-note-container">
+            <div class="ticket-icon">💌</div>
+            <div class="ticket-info">
+              <label>Special Wishes</label>
+              <span id="sum-note" style="font-weight: 500; font-style: italic;">"Fresh roses and quiet corner table."</span>
+            </div>
+          </div>
+
+          <div class="ticket-footer-note">
+            Can't wait to see you soon, Iqra. 💕
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <button id="save-pending-btn" class="btn btn-yes">💾 Save to Pending Dates Dashboard</button>
+          <button id="view-dashboard-btn" class="btn btn-secondary">📋 View Pending Dates (<span id="pending-count">0</span>)</button>
+          <button id="share-whatsapp-btn" class="btn btn-whatsapp">💬 Share via WhatsApp</button>
+          <button id="restart-btn" class="btn btn-outline" style="margin-top: 6px;">🔄 Replay Experience</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       CONGRATULATIONS MODAL OVERLAY
+       ======================================================================= -->
+  <div class="modal-backdrop" id="congrats-modal">
+    <div class="modal-card">
+      <div class="modal-icon">🎉</div>
+      <h2 class="heading-serif" style="color: var(--primary-rose); margin-bottom: 8px;">Congratulations! 🎉</h2>
+      <p class="subhead" style="margin-bottom: 24px; color: var(--text-dark); font-weight: 500;">
+        Thank you for saying yes, Iqra. This means the world to me. I promise to make our time together truly magical! 💖
+      </p>
+      <button id="modal-continue-btn" class="btn btn-yes" style="width: 100%;">Continue to Preferences ➔</button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       PENDING DATES DASHBOARD MODAL
+       ======================================================================= -->
+  <div class="modal-backdrop" id="pending-dashboard-modal">
+    <div class="modal-card" style="max-width: 520px; max-height: 85vh; overflow-y: auto;">
+      <div class="modal-icon" style="font-size: 2.8rem; margin-bottom: 6px;">📅</div>
+      <h2 class="heading-serif" style="color: var(--primary-rose); margin-bottom: 4px;">Pending Dates Dashboard 💖</h2>
+      <p class="subhead" style="margin-bottom: 18px; font-size: 0.95rem;">All your saved romantic plans with Iqra</p>
+
+      <div id="pending-dates-list" style="display: flex; flex-direction: column; gap: 14px; text-align: left; margin-bottom: 20px;">
+        <!-- Dynamic Pending Date Cards -->
+      </div>
+
+      <button id="close-dashboard-btn" class="btn btn-secondary" style="width: 100%;">Close Dashboard ✖</button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       JAVASCRIPT LOGIC
+       ======================================================================= -->
+  <script>
+    /* -------------------------------------------------------------------------
+       1. STATE & DOM SELECTION
+       ------------------------------------------------------------------------- */
+    const state = {
+      currentScreen: 1,
+      selectedPlace: null,
+      selectedVibe: null,
+      date: null,
+      time: '19:00',
+      notes: ''
+    };
+
+    const screens = {
+      1: document.getElementById('screen-1'),
+      2: document.getElementById('screen-2'),
+      3: document.getElementById('screen-3'),
+      4: document.getElementById('screen-4'),
+      5: document.getElementById('screen-5')
+    };
+
+    const dots = {
+      1: document.getElementById('dot-1'),
+      2: document.getElementById('dot-2'),
+      3: document.getElementById('dot-3'),
+      4: document.getElementById('dot-4'),
+      5: document.getElementById('dot-5')
+    };
+
+    /* -------------------------------------------------------------------------
+       2. SCREEN NAVIGATION
+       ------------------------------------------------------------------------- */
+    function goToScreen(screenNumber) {
+      if (screens[state.currentScreen]) {
+        screens[state.currentScreen].classList.remove('active');
+      }
+      if (dots[state.currentScreen]) {
+        dots[state.currentScreen].classList.remove('active');
+      }
+
+      state.currentScreen = screenNumber;
+
+      setTimeout(() => {
+        if (screens[screenNumber]) {
+          screens[screenNumber].classList.add('active');
+        }
+        if (dots[screenNumber]) {
+          dots[screenNumber].classList.add('active');
+        }
+      }, 150);
+    }
+
+    /* -------------------------------------------------------------------------
+       3. FLOATING BACKGROUND HEARTS ENGINE
+       ------------------------------------------------------------------------- */
+    const bgCanvas = document.getElementById('bg-canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let bgHearts = [];
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function resizeBgCanvas() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeBgCanvas);
+    resizeBgCanvas();
+
+    class BgHeart {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * bgCanvas.width;
+        this.y = bgCanvas.height + Math.random() * 50;
+        this.size = Math.random() * 14 + 10;
+        this.speedY = Math.random() * 1.2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.opacity = Math.random() * 0.4 + 0.15;
+        this.swingSpeed = Math.random() * 0.02 + 0.01;
+        this.swingAngle = Math.random() * Math.PI * 2;
+      }
+      update() {
+        if (prefersReducedMotion) return;
+        this.y -= this.speedY;
+        this.swingAngle += this.swingSpeed;
+        this.x += Math.sin(this.swingAngle) * 0.6;
+        if (this.y < -30) this.reset();
+      }
+      draw() {
+        bgCtx.save();
+        bgCtx.globalAlpha = this.opacity;
+        bgCtx.fillStyle = '#f472b6';
+        bgCtx.beginPath();
+        const topCurveHeight = this.size * 0.3;
+        bgCtx.moveTo(this.x, this.y + topCurveHeight);
+        bgCtx.bezierCurveTo(this.x, this.y, this.x - this.size / 2, this.y, this.x - this.size / 2, this.y + topCurveHeight);
+        bgCtx.bezierCurveTo(this.x - this.size / 2, this.y + (this.size + topCurveHeight) / 2, this.x, this.y + this.size, this.x, this.y + this.size);
+        bgCtx.bezierCurveTo(this.x, this.y + this.size, this.x + this.size / 2, this.y + (this.size + topCurveHeight) / 2, this.x + this.size / 2, this.y + topCurveHeight);
+        bgCtx.bezierCurveTo(this.x + this.size / 2, this.y, this.x, this.y, this.x, this.y + topCurveHeight);
+        bgCtx.closePath();
+        bgCtx.fill();
+        bgCtx.restore();
+      }
+    }
+
+    for (let i = 0; i < (prefersReducedMotion ? 0 : 25); i++) {
+      const heart = new BgHeart();
+      heart.y = Math.random() * bgCanvas.height;
+      bgHearts.push(heart);
+    }
+
+    function animateBg() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      bgHearts.forEach(h => {
+        h.update();
+        h.draw();
+      });
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
+
+    /* -------------------------------------------------------------------------
+       4. CONFETTI CELEBRATION ENGINE
+       ------------------------------------------------------------------------- */
+    const confCanvas = document.getElementById('confetti-canvas');
+    const confCtx = confCanvas.getContext('2d');
+    let confettiParticles = [];
+
+    function resizeConfCanvas() {
+      confCanvas.width = window.innerWidth;
+      confCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfCanvas);
+    resizeConfCanvas();
+
+    class ConfettiParticle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.size = Math.random() * 12 + 8;
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 12 + 6;
+        this.vx = Math.cos(angle) * velocity;
+        this.vy = Math.sin(angle) * velocity - 4;
+        this.gravity = 0.35;
+        this.friction = 0.96;
+        this.opacity = 1;
+        this.rotation = Math.random() * 360;
+        this.rotSpeed = (Math.random() - 0.5) * 10;
+        const colors = ['#e11d48', '#f472b6', '#db2777', '#fb7185', '#ffd1dc', '#f59e0b'];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+      }
+      update() {
+        this.vx *= this.friction;
+        this.vy *= this.friction;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.rotation += this.rotSpeed;
+        this.opacity -= 0.012;
+      }
+      draw() {
+        if (this.opacity <= 0) return;
+        confCtx.save();
+        confCtx.globalAlpha = Math.max(0, this.opacity);
+        confCtx.translate(this.x, this.y);
+        confCtx.rotate((this.rotation * Math.PI) / 180);
+        confCtx.fillStyle = this.color;
+        
+        // Draw Heart Shape
+        confCtx.beginPath();
+        const s = this.size;
+        confCtx.moveTo(0, s * 0.3);
+        confCtx.bezierCurveTo(0, 0, -s / 2, 0, -s / 2, s * 0.3);
+        confCtx.bezierCurveTo(-s / 2, s * 0.75, 0, s, 0, s);
+        confCtx.bezierCurveTo(0, s, s / 2, s * 0.75, s / 2, s * 0.3);
+        confCtx.bezierCurveTo(s / 2, 0, 0, 0, 0, s * 0.3);
+        confCtx.fill();
+        confCtx.restore();
+      }
+    }
+
+    function triggerConfetti() {
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 3;
+      for (let i = 0; i < 120; i++) {
+        confettiParticles.push(new ConfettiParticle(centerX, centerY));
+      }
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      confettiParticles = confettiParticles.filter(p => p.opacity > 0);
+      confettiParticles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      if (confettiParticles.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       5. UNCLICKABLE "NO" BUTTON DODGE LOGIC
+       ------------------------------------------------------------------------- */
+    const noBtn = document.getElementById('no-btn');
+    const yesBtn = document.getElementById('yes-btn');
+    const dodgeToast = document.getElementById('dodge-toast');
+    const dodgePhrases = [
+      "Nice try, Iqra! 😉",
+      "Too slow! 😜",
+      "Can't say no! 💕",
+      "You belong with me! ✨",
+      "Dodge master! ⚡",
+      "Oops, missed me! 🏃‍♀️"
+    ];
+
+    function showDodgeToast(x, y) {
+      const phrase = dodgePhrases[Math.floor(Math.random() * dodgePhrases.length)];
+      dodgeToast.textContent = phrase;
+      dodgeToast.style.left = `${Math.min(window.innerWidth - 150, Math.max(20, x))}px`;
+      dodgeToast.style.top = `${Math.max(20, y - 40)}px`;
+      dodgeToast.classList.add('show');
+      setTimeout(() => {
+        dodgeToast.classList.remove('show');
+      }, 1000);
+    }
+
+    let noBtnPos = null;
+
+    function initNoBtnPos() {
+      if (!noBtnPos || noBtn.parentElement !== document.body) {
+        const rect = noBtn.getBoundingClientRect();
+        noBtnPos = { x: rect.left, y: rect.top };
+        document.body.appendChild(noBtn);
+      }
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = `${noBtnPos.x}px`;
+      noBtn.style.top = `${noBtnPos.y}px`;
+      noBtn.style.zIndex = '99999';
+      noBtn.style.display = 'inline-flex';
+    }
+
+    function dodgeNoBtn(cursorX, cursorY) {
+      initNoBtnPos();
+
+      const width = noBtn.offsetWidth;
+      const height = noBtn.offsetHeight;
+      const btnCenterX = noBtnPos.x + width / 2;
+      const btnCenterY = noBtnPos.y + height / 2;
+
+      let dx = btnCenterX - cursorX;
+      let dy = btnCenterY - cursorY;
+      let dist = Math.hypot(dx, dy);
+
+      const threshold = 150; // Proximity threshold
+
+      if (dist < threshold) {
+        if (dist === 0) {
+          dx = 1;
+          dy = 0;
+          dist = 1;
+        }
+
+        // Unit vector away from cursor
+        const ux = dx / dist;
+        const uy = dy / dist;
+
+        // Target position maintains constant distance from cursor (moving at exact cursor speed)
+        let targetCenterX = cursorX + ux * threshold;
+        let targetCenterY = cursorY + uy * threshold;
+
+        // Viewport bounds padding
+        const pad = 24;
+        const minX = pad;
+        const maxX = window.innerWidth - width - pad;
+        const minY = pad;
+        const maxY = window.innerHeight - height - pad;
+
+        let newX = targetCenterX - width / 2;
+        let newY = targetCenterY - height / 2;
+
+        // If hitting a screen wall, steer smoothly toward screen center so it stays visible
+        if (newX < minX || newX > maxX || newY < minY || newY > maxY) {
+          const screenCenterX = window.innerWidth / 2;
+          const screenCenterY = window.innerHeight / 2;
+          const toCenterX = screenCenterX - btnCenterX;
+          const toCenterY = screenCenterY - btnCenterY;
+          const centerDist = Math.hypot(toCenterX, toCenterY) || 1;
+
+          newX = Math.min(maxX, Math.max(minX, btnCenterX + (toCenterX / centerDist) * 120 - width / 2));
+          newY = Math.min(maxY, Math.max(minY, btnCenterY + (toCenterY / centerDist) * 120 - height / 2));
+        } else {
+          newX = Math.min(maxX, Math.max(minX, newX));
+          newY = Math.min(maxY, Math.max(minY, newY));
+        }
+
+        noBtnPos.x = newX;
+        noBtnPos.y = newY;
+
+        noBtn.style.left = `${noBtnPos.x}px`;
+        noBtn.style.top = `${noBtnPos.y}px`;
+
+        showDodgeToast(cursorX, cursorY);
+      }
+    }
+
+    // Mouse move, Pointer move & Touch listeners for seamless cursor tracking
+    ['mousemove', 'pointermove'].forEach(eventType => {
+      document.addEventListener(eventType, (e) => {
+        if (state.currentScreen === 1) {
+          dodgeNoBtn(e.clientX, e.clientY);
+        }
+      });
+    });
+
+    ['touchstart', 'touchmove'].forEach(eventType => {
+      noBtn.addEventListener(eventType, (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        if (touch) {
+          dodgeNoBtn(touch.clientX, touch.clientY);
+        }
+      }, { passive: false });
+    });
+
+    noBtn.addEventListener('mouseover', (e) => {
+      dodgeNoBtn(e.clientX, e.clientY);
+    });
+
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      dodgeNoBtn(window.innerWidth / 2, window.innerHeight / 2);
+    });
+
+    /* -------------------------------------------------------------------------
+       6. SCREEN 1: "YES" CLICK CELEBRATION
+       ------------------------------------------------------------------------- */
+    yesBtn.addEventListener('click', () => {
+      noBtn.style.display = 'none';
+      triggerConfetti();
+      setTimeout(() => {
+        goToScreen(2);
+      }, 600);
+    });
+
+    /* -------------------------------------------------------------------------
+       7. SCREEN 2: DATE DETAILS & CONGRATS MODAL
+       ------------------------------------------------------------------------- */
+    const dateInput = document.getElementById('date-input');
+    const timeInput = document.getElementById('time-input');
+    const placeChips = document.querySelectorAll('#place-chips .chip');
+    const confirmPlanBtn = document.getElementById('confirm-plan-btn');
+    const congratsModal = document.getElementById('congrats-modal');
+    const modalContinueBtn = document.getElementById('modal-continue-btn');
+
+    // Set minimum date to today
+    const todayStr = new Date().toISOString().split('T')[0];
+    dateInput.min = todayStr;
+    dateInput.value = todayStr;
+    state.date = todayStr;
+
+    function validateScreen2() {
+      if (state.date && state.time && state.selectedPlace) {
+        confirmPlanBtn.removeAttribute('disabled');
+      } else {
+        confirmPlanBtn.setAttribute('disabled', 'true');
+      }
+    }
+
+    dateInput.addEventListener('change', (e) => {
+      state.date = e.target.value;
+      validateScreen2();
+    });
+
+    timeInput.addEventListener('change', (e) => {
+      state.time = e.target.value;
+      validateScreen2();
+    });
+
+    placeChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        placeChips.forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        state.selectedPlace = chip.getAttribute('data-value');
+        validateScreen2();
+      });
+    });
+
+    confirmPlanBtn.addEventListener('click', () => {
+      congratsModal.classList.add('active');
+    });
+
+    modalContinueBtn.addEventListener('click', () => {
+      congratsModal.classList.remove('active');
+      setTimeout(() => {
+        goToScreen(3);
+      }, 300);
+    });
+
+    /* -------------------------------------------------------------------------
+       8. SCREEN 3: PREFERENCES & VIBE
+       ------------------------------------------------------------------------- */
+    const vibeChips = document.querySelectorAll('#vibe-chips .chip');
+    const notesInput = document.getElementById('notes-input');
+    const toReasonsBtn = document.getElementById('to-reasons-btn');
+
+    vibeChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        vibeChips.forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        state.selectedVibe = chip.getAttribute('data-value');
+        toReasonsBtn.removeAttribute('disabled');
+      });
+    });
+
+    notesInput.addEventListener('input', (e) => {
+      state.notes = e.target.value.trim();
+    });
+
+    toReasonsBtn.addEventListener('click', () => {
+      goToScreen(4);
+    });
+
+    /* -------------------------------------------------------------------------
+       9. SCREEN 4: FLIP CARDS TO SUMMARY
+       ------------------------------------------------------------------------- */
+    const toSummaryBtn = document.getElementById('to-summary-btn');
+
+    function populateSummary() {
+      // Format Date
+      if (state.date) {
+        const [year, month, day] = state.date.split('-');
+        const dateObj = new Date(year, month - 1, day);
+        const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
+        document.getElementById('sum-date').textContent = dateObj.toLocaleDateString('en-US', options);
+      }
+
+      // Format Time
+      if (state.time) {
+        const [hours, minutes] = state.time.split(':');
+        let h = parseInt(hours, 10);
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        document.getElementById('sum-time').textContent = `${h.toString().padStart(2, '0')}:${minutes} ${ampm}`;
+      }
+
+      // Place & Vibe
+      document.getElementById('sum-place').textContent = state.selectedPlace || 'Fine Dining 🍽️';
+      document.getElementById('sum-vibe').textContent = state.selectedVibe || 'Romantic & Quiet 🕯️';
+
+      // Notes
+      const noteContainer = document.getElementById('sum-note-container');
+      if (state.notes) {
+        document.getElementById('sum-note').textContent = `"${state.notes}"`;
+        noteContainer.style.display = 'flex';
+      } else {
+        noteContainer.style.display = 'none';
+      }
+    }
+
+    toSummaryBtn.addEventListener('click', () => {
+      populateSummary();
+      goToScreen(5);
+      triggerConfetti();
+    });
+
+    /* -------------------------------------------------------------------------
+       10. SCREEN 5: DOWNLOAD, SHARE & REPLAY
+       ------------------------------------------------------------------------- */
+    const savePendingBtn = document.getElementById('save-pending-btn');
+    const viewDashboardBtn = document.getElementById('view-dashboard-btn');
+    const shareWhatsappBtn = document.getElementById('share-whatsapp-btn');
+    const restartBtn = document.getElementById('restart-btn');
+
+    /* -------------------------------------------------------------------------
+       11. PENDING DATES DASHBOARD SYSTEM
+       ------------------------------------------------------------------------- */
+    const closeDashboardBtn = document.getElementById('close-dashboard-btn');
+    const pendingDashboardModal = document.getElementById('pending-dashboard-modal');
+    const pendingDatesList = document.getElementById('pending-dates-list');
+    const pendingCountSpan = document.getElementById('pending-count');
+
+    function getPendingDates() {
+      try {
+        const data = localStorage.getItem('iqra_pending_dates');
+        return data ? JSON.parse(data) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePendingDates(dates) {
+      try {
+        localStorage.setItem('iqra_pending_dates', JSON.stringify(dates));
+      } catch (e) {}
+      updatePendingCount();
+    }
+
+    function updatePendingCount() {
+      const dates = getPendingDates();
+      if (pendingCountSpan) {
+        pendingCountSpan.textContent = dates.length;
+      }
+    }
+
+    function renderPendingDashboard() {
+      const dates = getPendingDates();
+      pendingDatesList.innerHTML = '';
+
+      if (dates.length === 0) {
+        pendingDatesList.innerHTML = `
+          <div style="text-align: center; padding: 24px 12px; color: var(--text-muted);">
+            <div style="font-size: 2.2rem; margin-bottom: 8px;">💌</div>
+            <p style="font-size: 0.95rem; font-weight: 600;">No pending dates saved yet!</p>
+            <p style="font-size: 0.85rem; margin-top: 4px;">Plan a date above and click "Save to Pending Dates".</p>
+          </div>
+        `;
+        return;
+      }
+
+      dates.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'pending-card';
+        const isCompleted = item.status === 'Completed 🎉';
+
+        card.innerHTML = `
+          <div class="pending-card-header">
+            <span class="pending-date-title">📅 ${item.date} • ${item.time}</span>
+            <span class="status-badge ${isCompleted ? 'status-completed' : 'status-pending'}">
+              ${item.status}
+            </span>
+          </div>
+          <div class="pending-info-line"><strong>📍 Destination:</strong> ${item.place}</div>
+          <div class="pending-info-line"><strong>✨ Vibe:</strong> ${item.vibe}</div>
+          ${item.notes ? `<div class="pending-info-line" style="font-style: italic; color: var(--primary-rose);"><strong>💌 Notes:</strong> "${item.notes}"</div>` : ''}
+          
+          <div class="pending-card-actions">
+            <button class="btn btn-sm ${isCompleted ? 'btn-outline' : 'btn-yes'}" onclick="togglePendingStatus(${item.id})">
+              ${isCompleted ? '↩️ Mark Pending' : '✅ Mark Completed'}
+            </button>
+            <button class="btn btn-sm btn-whatsapp" onclick="sharePendingDate(${item.id})">
+              💬 Share
+            </button>
+            <button class="btn btn-sm btn-secondary" onclick="deletePendingDate(${item.id})" style="color: #ef4444; border-color: #fca5a5;">
+              🗑️ Delete
+            </button>
+          </div>
+        `;
+        pendingDatesList.appendChild(card);
+      });
+    }
+
+    savePendingBtn.addEventListener('click', () => {
+      const dates = getPendingDates();
+      const newEntry = {
+        id: Date.now(),
+        date: document.getElementById('sum-date').textContent,
+        time: document.getElementById('sum-time').textContent,
+        place: state.selectedPlace || 'Fine Dining 🍽️',
+        vibe: state.selectedVibe || 'Romantic & Quiet 🕯️',
+        notes: state.notes || '',
+        status: 'Pending 💕',
+        createdAt: new Date().toISOString()
+      };
+
+      dates.unshift(newEntry);
+      savePendingDates(dates);
+      renderPendingDashboard();
+      pendingDashboardModal.classList.add('active');
+      triggerConfetti();
+    });
+
+    viewDashboardBtn.addEventListener('click', () => {
+      renderPendingDashboard();
+      pendingDashboardModal.classList.add('active');
+    });
+
+    closeDashboardBtn.addEventListener('click', () => {
+      pendingDashboardModal.classList.remove('active');
+    });
+
+    window.togglePendingStatus = function(id) {
+      const dates = getPendingDates();
+      const target = dates.find(d => d.id === id);
+      if (target) {
+        target.status = target.status === 'Pending 💕' ? 'Completed 🎉' : 'Pending 💕';
+        savePendingDates(dates);
+        renderPendingDashboard();
+      }
+    };
+
+    window.deletePendingDate = function(id) {
+      let dates = getPendingDates();
+      dates = dates.filter(d => d.id !== id);
+      savePendingDates(dates);
+      renderPendingDashboard();
+    };
+
+    window.sharePendingDate = function(id) {
+      const dates = getPendingDates();
+      const target = dates.find(d => d.id === id);
+      if (target) {
+        const phoneNumber = '923174674299';
+        const msg = encodeURIComponent(
+          `Hey Iqra! Here is our Pending Date Plan: 💖\n\n` +
+          `📅 Date: ${target.date}\n` +
+          `⏰ Time: ${target.time}\n` +
+          `📍 Place: ${target.place}\n` +
+          `✨ Vibe: ${target.vibe}\n` +
+          `${target.notes ? `💌 Notes: "${target.notes}"\n` : ''}` +
+          `Status: ${target.status}\n\n` +
+          `Can't wait! 🥰`
+        );
+        window.open(`https://wa.me/${phoneNumber}?text=${msg}`, '_blank');
+      }
+    };
+
+    updatePendingCount();
+
+    shareWhatsappBtn.addEventListener('click', () => {
+      const phoneNumber = '923174674299'; // 03174674299
+      const msg = encodeURIComponent(
+        `Hey! Iqra said YES to our date! 💖\n\n` +
+        `📅 Date: ${document.getElementById('sum-date').textContent}\n` +
+        `⏰ Time: ${document.getElementById('sum-time').textContent}\n` +
+        `📍 Place: ${state.selectedPlace}\n` +
+        `✨ Vibe: ${state.selectedVibe}\n\n` +
+        `Can't wait! 🥰`
+      );
+      window.open(`https://wa.me/${phoneNumber}?text=${msg}`, '_blank');
+    });
+
+    restartBtn.addEventListener('click', () => {
+      // Reset state
+      state.selectedPlace = null;
+      state.selectedVibe = null;
+      state.notes = '';
+      
+      placeChips.forEach(c => c.classList.remove('selected'));
+      vibeChips.forEach(c => c.classList.remove('selected'));
+      confirmPlanBtn.setAttribute('disabled', 'true');
+      toReasonsBtn.setAttribute('disabled', 'true');
+      notesInput.value = '';
+
+      // Reset No button position & parent
+      const btnGroup = document.getElementById('proposal-btn-group');
+      if (noBtn.parentElement !== btnGroup) {
+        btnGroup.appendChild(noBtn);
+      }
+      noBtnPos = null;
+      noBtn.style.display = 'inline-flex';
+      noBtn.style.position = 'relative';
+      noBtn.style.left = 'auto';
+      noBtn.style.top = 'auto';
+
+      goToScreen(1);
+    });
+  </script>
+</body>
+</html>
