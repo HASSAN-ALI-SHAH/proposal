@@ -671,6 +671,55 @@
       color: #166534;
     }
 
+    /* Pending Dates Dashboard Styles */
+    .pending-card {
+      background: #ffffff;
+      border: 1.5px solid #ffe4e6;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.06);
+      transition: var(--transition-smooth);
+    }
+
+    .pending-card:hover {
+      border-color: var(--primary-pink);
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.12);
+    }
+
+    .pending-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed #f1f5f9;
+      padding-bottom: 8px;
+    }
+
+    .pending-date-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--deep-plum);
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-completed {
+      background: #dcfce7;
+      color: #166534;
+    }
+
     .pending-info-line {
       font-size: 0.85rem;
       color: var(--text-dark);
@@ -689,6 +738,133 @@
       font-size: 0.8rem;
       font-weight: 700;
       border-radius: 99px;
+    }
+
+    /* Floating Music Player Widget */
+    .music-widget {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .music-btn {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(225, 29, 72, 0.25);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-rose);
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition-smooth);
+    }
+
+    .music-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.25);
+    }
+
+    .music-btn.playing {
+      background: linear-gradient(135deg, #e11d48 0%, #db2777 100%);
+      color: #ffffff;
+      border-color: transparent;
+      animation: pulseGlow 1.5s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 10px rgba(225, 29, 72, 0.4); }
+      100% { box-shadow: 0 0 24px rgba(225, 29, 72, 0.85); }
+    }
+
+    /* Countdown Clock Widget */
+    .countdown-container {
+      background: linear-gradient(135deg, #fff0f3 0%, #ffe4e6 100%);
+      border: 1.5px solid #fbcfe8;
+      border-radius: 20px;
+      padding: 14px 16px;
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .countdown-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary-rose);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .countdown-box {
+      background: #ffffff;
+      padding: 6px 4px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(225, 29, 72, 0.08);
+    }
+
+    .countdown-box span {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--deep-plum);
+    }
+
+    .countdown-box label {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    /* Romantic Coupon Book */
+    .coupon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .coupon-card {
+      background: #ffffff;
+      border: 1.5px dashed #f472b6;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .coupon-card.redeemed {
+      background: #f8fafc;
+      border-style: solid;
+      border-color: #cbd5e1;
+      opacity: 0.75;
+    }
+
+    .coupon-icon {
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
+
+    .coupon-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
     }
 
     /* Responsive Queries */
@@ -711,6 +887,9 @@
       .chips-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+      .coupon-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -724,6 +903,14 @@
 
   <!-- Floating Toast for Dodge Attempts -->
   <div id="dodge-toast" class="dodge-toast">Nice try, Iqra! 😉</div>
+
+  <!-- Floating Romantic Music Player -->
+  <div id="music-player-widget" class="music-widget">
+    <button id="music-toggle-btn" class="music-btn">
+      <span id="music-icon">🎵</span>
+      <span id="music-label">Music: OFF</span>
+    </button>
+  </div>
 
   <div class="app-container">
     <div class="glass-card">
@@ -748,6 +935,10 @@
         <div class="btn-group" id="proposal-btn-group">
           <button class="btn btn-yes" id="yes-btn">Yes, I'd love to! 💖</button>
           <button class="btn btn-no" id="no-btn">No 😜</button>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <button class="btn btn-secondary" id="open-letter-btn" style="font-size: 0.88rem; padding: 10px 20px;">💌 Open Sealed Love Letter for Iqra</button>
         </div>
       </div>
 
@@ -899,7 +1090,37 @@
           </div>
         </div>
 
-        <button id="to-summary-btn" class="btn btn-yes" style="width: 100%;">View Our Official Date Pass 🎟️</button>
+        <!-- Romantic Coupon Book -->
+        <div style="text-align: left; margin: 24px 0 16px 0;">
+          <label class="form-label">🎁 Redeemable Romantic Coupons for Iqra</label>
+          <div class="coupon-grid">
+            <div class="coupon-card" id="coupon-1">
+              <div class="coupon-icon">🍦</div>
+              <div class="coupon-title">Midnight Ice Cream Run</div>
+              <button class="btn btn-sm btn-yes" onclick="redeemCoupon('coupon-1', 'Midnight Ice Cream Run 🍦')">Redeem 💖</button>
+            </div>
+
+            <div class="coupon-card" id="coupon-2">
+              <div class="coupon-icon">🤗</div>
+              <div class="coupon-title">Unlimited Hug Pass</div>
+              <button class="btn btn-sm btn-yes" onclick="redeemCoupon('coupon-2', 'Unlimited Hug Pass 🤗')">Redeem 💖</button>
+            </div>
+
+            <div class="coupon-card" id="coupon-3">
+              <div class="coupon-icon">🎬</div>
+              <div class="coupon-title">Movie Choice Veto</div>
+              <button class="btn btn-sm btn-yes" onclick="redeemCoupon('coupon-3', 'Movie Choice Veto 🎬')">Redeem 💖</button>
+            </div>
+
+            <div class="coupon-card" id="coupon-4">
+              <div class="coupon-icon">🌸</div>
+              <div class="coupon-title">Surprise Flowers Pass</div>
+              <button class="btn btn-sm btn-yes" onclick="redeemCoupon('coupon-4', 'Surprise Flowers Pass 🌸')">Redeem 💖</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="to-summary-btn" class="btn btn-yes" style="width: 100%; margin-top: 12px;">View Our Official Date Pass 🎟️</button>
       </div>
 
       <!-- ===================================================================
@@ -908,7 +1129,18 @@
       <div class="screen" id="screen-5">
         <div class="badge">🎉 OFFICIAL DATE RESERVATION</div>
         <h2 class="heading-serif">It's official, Iqra 💖</h2>
-        <p class="subhead" style="margin-bottom: 12px;">Here is your VIP Date Pass ticket!</p>
+        <p class="subhead" style="margin-bottom: 8px;">Here is your VIP Date Pass ticket!</p>
+
+        <!-- Live Countdown Widget -->
+        <div class="countdown-container" id="countdown-widget">
+          <div class="countdown-title">⏳ Countdown to Our Date:</div>
+          <div class="countdown-grid">
+            <div class="countdown-box"><span id="cd-days">00</span><label>Days</label></div>
+            <div class="countdown-box"><span id="cd-hours">00</span><label>Hours</label></div>
+            <div class="countdown-box"><span id="cd-mins">00</span><label>Mins</label></div>
+            <div class="countdown-box"><span id="cd-secs">00</span><label>Secs</label></div>
+          </div>
+        </div>
 
         <div class="ticket-card" id="ticket-pass">
           <div class="ticket-header">
@@ -963,6 +1195,7 @@
 
         <div style="display: flex; flex-direction: column; gap: 12px;">
           <button id="save-pending-btn" class="btn btn-yes">💾 Save to Pending Dates Dashboard</button>
+          <button id="download-png-btn" class="btn btn-secondary">🖼️ Download Ticket Image (.png)</button>
           <button id="view-dashboard-btn" class="btn btn-secondary">📋 View Pending Dates (<span id="pending-count">0</span>)</button>
           <button id="share-whatsapp-btn" class="btn btn-whatsapp">💬 Share via WhatsApp</button>
           <button id="restart-btn" class="btn btn-outline" style="margin-top: 6px;">🔄 Replay Experience</button>
@@ -987,6 +1220,26 @@
   </div>
 
   <!-- =======================================================================
+       SEALED LOVE LETTER MODAL
+       ======================================================================= -->
+  <div class="modal-backdrop" id="love-letter-modal">
+    <div class="modal-card" style="max-width: 500px;">
+      <div id="envelope-wrapper" style="cursor: pointer;">
+        <div class="modal-icon" style="font-size: 3.8rem; margin-bottom: 4px;">💌</div>
+        <h3 class="heading-serif" style="color: var(--primary-rose); margin-bottom: 6px;">A Personal Letter for Iqra</h3>
+        <p style="font-weight: 700; color: var(--text-muted); font-size: 0.9rem;">Tap below to unseal & read</p>
+        <button id="unseal-btn" class="btn btn-yes" style="margin-top: 14px;">Open Letter ✨</button>
+      </div>
+
+      <div id="letter-content-box" style="display: none; text-align: left; background: #fff0f3; padding: 22px; border-radius: 20px; border: 1.5px dashed var(--primary-pink); margin-top: 14px;">
+        <p id="typed-letter-text" style="font-family: var(--font-heading); font-size: 1.05rem; line-height: 1.8; color: var(--deep-plum);"></p>
+      </div>
+
+      <button id="close-letter-btn" class="btn btn-secondary" style="width: 100%; margin-top: 20px; display: none;">Close Letter ✖</button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
        PENDING DATES DASHBOARD MODAL
        ======================================================================= -->
   <div class="modal-backdrop" id="pending-dashboard-modal">
@@ -1000,6 +1253,33 @@
       </div>
 
       <button id="close-dashboard-btn" class="btn btn-secondary" style="width: 100%;">Close Dashboard ✖</button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       QUIZ MODAL: HOW WELL DO YOU KNOW US?
+       ======================================================================= -->
+  <div class="modal-backdrop" id="quiz-modal">
+    <div class="modal-card" style="max-width: 480px; max-height: 88vh; overflow-y: auto;">
+      <div class="modal-icon" style="font-size: 2.8rem; margin-bottom: 6px;">🧠</div>
+      <h3 class="heading-serif" style="color: var(--primary-rose); margin-bottom: 4px;">How Well Do You Know Us? 💖</h3>
+      <p class="subhead" style="margin-bottom: 20px; font-size: 0.9rem;">Answer 10 fun questions about our story, Iqra!</p>
+
+      <!-- Quiz Question Container -->
+      <div id="quiz-question-block" style="text-align: left;">
+        <p id="quiz-q-number" style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--primary-rose); margin-bottom: 4px;">Question 1 of 3</p>
+        <p id="quiz-question" style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--deep-plum); margin-bottom: 16px;">Loading...</p>
+        <div id="quiz-options" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </div>
+
+      <!-- Quiz Result -->
+      <div id="quiz-result-block" style="display: none; text-align: center;">
+        <div id="quiz-result-emoji" style="font-size: 3rem; margin-bottom: 8px;">🎉</div>
+        <p id="quiz-result-text" style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--deep-plum); margin-bottom: 8px;"></p>
+        <p id="quiz-score-text" style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 20px;"></p>
+        <button id="quiz-retry-btn" class="btn btn-yes" style="width: 100%; margin-bottom: 10px;">🔄 Play Again</button>
+        <button id="quiz-close-btn" class="btn btn-secondary" style="width: 100%;">Close ✖</button>
+      </div>
     </div>
   </div>
 
@@ -1665,6 +1945,536 @@
 
       goToScreen(1);
     });
+
+    /* =========================================================================
+       12. BACKGROUND MUSIC PLAYER
+       ========================================================================= */
+    const musicToggleBtn = document.getElementById('music-toggle-btn');
+    const musicIcon = document.getElementById('music-icon');
+    const musicLabel = document.getElementById('music-label');
+
+    // Romantic ambient tone synthesized via Web Audio API (no external file needed!)
+    let audioCtx = null;
+    let musicNodes = [];
+    let musicPlaying = false;
+
+    function startMusic() {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [261.63, 329.63, 392, 523.25, 659.25];
+
+      function playNote(freq, startTime, duration) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0, startTime);
+        gain.gain.linearRampToValueAtTime(0.08, startTime + 0.1);
+        gain.gain.linearRampToValueAtTime(0, startTime + duration);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.05);
+        musicNodes.push(osc);
+      }
+
+      function scheduleMelody() {
+        if (!musicPlaying || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const pattern = [0, 2, 4, 2, 1, 3, 4, 3];
+        pattern.forEach((ni, i) => {
+          playNote(notes[ni], now + i * 0.55, 0.5);
+        });
+        setTimeout(scheduleMelody, pattern.length * 550);
+      }
+
+      scheduleMelody();
+    }
+
+    function stopMusic() {
+      musicNodes.forEach(n => { try { n.stop(); } catch(e) {} });
+      musicNodes = [];
+      if (audioCtx) {
+        audioCtx.close();
+        audioCtx = null;
+      }
+    }
+
+    musicToggleBtn.addEventListener('click', () => {
+      musicPlaying = !musicPlaying;
+      if (musicPlaying) {
+        startMusic();
+        musicToggleBtn.classList.add('playing');
+        musicIcon.textContent = '🎶';
+        musicLabel.textContent = 'Music: ON';
+      } else {
+        stopMusic();
+        musicToggleBtn.classList.remove('playing');
+        musicIcon.textContent = '🎵';
+        musicLabel.textContent = 'Music: OFF';
+      }
+    });
+
+    /* =========================================================================
+       13. SEALED LOVE LETTER — TYPEWRITER EFFECT
+       ========================================================================= */
+    const openLetterBtn = document.getElementById('open-letter-btn');
+    const loveLetterModal = document.getElementById('love-letter-modal');
+    const unsealBtn = document.getElementById('unseal-btn');
+    const letterContentBox = document.getElementById('letter-content-box');
+    const typedLetterText = document.getElementById('typed-letter-text');
+    const closeLetterBtn = document.getElementById('close-letter-btn');
+
+    const loveLetterContent = `Dear Iqra,
+
+Every day I wake up grateful for the smallest chance that brought us into each other's lives. You have a way of making even the most ordinary moments feel extraordinary — a quiet laugh, a gentle glance, a simple message from you turns my whole day around.
+
+I want you to know that choosing you is the easiest and most beautiful decision I have ever made. You are not just someone I like — you are someone I deeply admire, someone I would choose again and again in every version of this life.
+
+This proposal isn't just a question. It's a promise — to show up for you, to make you laugh, to be someone you can always count on. Whatever adventure life takes us on, I want to live it together with you.
+
+Yours always and always,
+💖`;
+
+    let typewriterInterval = null;
+
+    function typewriterEffect(text, el) {
+      el.textContent = '';
+      let i = 0;
+      clearInterval(typewriterInterval);
+      typewriterInterval = setInterval(() => {
+        if (i < text.length) {
+          el.textContent += text.charAt(i);
+          i++;
+        } else {
+          clearInterval(typewriterInterval);
+          closeLetterBtn.style.display = 'block';
+        }
+      }, 22);
+    }
+
+    openLetterBtn.addEventListener('click', () => {
+      loveLetterModal.classList.add('active');
+      // Reset state
+      letterContentBox.style.display = 'none';
+      typedLetterText.textContent = '';
+      closeLetterBtn.style.display = 'none';
+      document.getElementById('envelope-wrapper').style.display = 'block';
+    });
+
+    unsealBtn.addEventListener('click', () => {
+      document.getElementById('envelope-wrapper').style.display = 'none';
+      letterContentBox.style.display = 'block';
+      typewriterEffect(loveLetterContent, typedLetterText);
+    });
+
+    closeLetterBtn.addEventListener('click', () => {
+      clearInterval(typewriterInterval);
+      loveLetterModal.classList.remove('active');
+    });
+
+    /* =========================================================================
+       14. LIVE COUNTDOWN CLOCK
+       ========================================================================= */
+    let countdownInterval = null;
+
+    function startCountdown(targetDateStr, targetTimeStr) {
+      clearInterval(countdownInterval);
+      const [year, month, day] = targetDateStr.split('-').map(Number);
+      const [hours, minutes] = targetTimeStr.split(':').map(Number);
+      const targetMs = new Date(year, month - 1, day, hours, minutes, 0).getTime();
+
+      function tick() {
+        const now = Date.now();
+        const diff = targetMs - now;
+
+        if (diff <= 0) {
+          document.getElementById('cd-days').textContent = '00';
+          document.getElementById('cd-hours').textContent = '00';
+          document.getElementById('cd-mins').textContent = '00';
+          document.getElementById('cd-secs').textContent = '00';
+          clearInterval(countdownInterval);
+          return;
+        }
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cd-days').textContent  = String(d).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+        document.getElementById('cd-mins').textContent  = String(m).padStart(2, '0');
+        document.getElementById('cd-secs').textContent  = String(s).padStart(2, '0');
+      }
+
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+    }
+
+    // Hook countdown into populateSummary
+    const _origPopulateSummary = populateSummary;
+    populateSummary = function() {
+      _origPopulateSummary();
+      if (state.date && state.time) {
+        startCountdown(state.date, state.time);
+      }
+    };
+
+    /* =========================================================================
+       15. 1-CLICK PNG TICKET DOWNLOAD (Canvas Screenshot via html2canvas CDN)
+       ========================================================================= */
+    const downloadPngBtn = document.getElementById('download-png-btn');
+
+    downloadPngBtn.addEventListener('click', () => {
+      const ticket = document.getElementById('ticket-pass');
+      downloadPngBtn.textContent = '⏳ Preparing image...';
+      downloadPngBtn.setAttribute('disabled', 'true');
+
+      // Dynamically load html2canvas from CDN if not already loaded
+      function doCapture() {
+        window.html2canvas(ticket, {
+          backgroundColor: '#ffffff',
+          scale: 2,
+          useCORS: true,
+          logging: false
+        }).then(canvas => {
+          const link = document.createElement('a');
+          link.download = 'Iqra_Date_Pass.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          downloadPngBtn.textContent = '🖼️ Download Ticket Image (.png)';
+          downloadPngBtn.removeAttribute('disabled');
+        }).catch(() => {
+          alert('Could not generate image. Please screenshot manually. 💖');
+          downloadPngBtn.textContent = '🖼️ Download Ticket Image (.png)';
+          downloadPngBtn.removeAttribute('disabled');
+        });
+      }
+
+      if (window.html2canvas) {
+        doCapture();
+      } else {
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+        script.onload = doCapture;
+        script.onerror = () => {
+          alert('Download unavailable offline. Please screenshot manually. 💖');
+          downloadPngBtn.textContent = '🖼️ Download Ticket Image (.png)';
+          downloadPngBtn.removeAttribute('disabled');
+        };
+        document.head.appendChild(script);
+      }
+    });
+
+    /* =========================================================================
+       16. ROMANTIC COUPON BOOK — REDEMPTION SYSTEM
+       ========================================================================= */
+    function loadRedeemedCoupons() {
+      try {
+        return JSON.parse(localStorage.getItem('iqra_redeemed_coupons') || '[]');
+      } catch(e) { return []; }
+    }
+
+    function saveRedeemedCoupons(arr) {
+      try {
+        localStorage.setItem('iqra_redeemed_coupons', JSON.stringify(arr));
+      } catch(e) {}
+    }
+
+    // Mark already-redeemed coupons on page load
+    const _redeemed = loadRedeemedCoupons();
+    _redeemed.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('redeemed');
+        const btn = el.querySelector('button');
+        if (btn) {
+          btn.textContent = '✅ Redeemed';
+          btn.setAttribute('disabled', 'true');
+          btn.classList.remove('btn-yes');
+          btn.classList.add('btn-secondary');
+        }
+      }
+    });
+
+    window.redeemCoupon = function(couponId, couponName) {
+      const el = document.getElementById(couponId);
+      if (!el || el.classList.contains('redeemed')) return;
+
+      el.classList.add('redeemed');
+      const btn = el.querySelector('button');
+      if (btn) {
+        btn.textContent = '✅ Redeemed';
+        btn.setAttribute('disabled', 'true');
+        btn.classList.remove('btn-yes');
+        btn.classList.add('btn-secondary');
+      }
+
+      const arr = loadRedeemedCoupons();
+      if (!arr.includes(couponId)) {
+        arr.push(couponId);
+        saveRedeemedCoupons(arr);
+      }
+
+      triggerConfetti();
+
+      // Short toast notification
+      const toast = document.getElementById('dodge-toast');
+      toast.textContent = `✨ "${couponName}" redeemed! Enjoy, Iqra! 💖`;
+      toast.style.left = '50%';
+      toast.style.top = '88%';
+      toast.style.transform = 'translateX(-50%)';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    };
+
+    /* =========================================================================
+       17. QUIZ: "HOW WELL DO YOU KNOW US?"
+       ========================================================================= */
+    const quizModal = document.getElementById('quiz-modal');
+    const quizQNumber = document.getElementById('quiz-q-number');
+    const quizQuestion = document.getElementById('quiz-question');
+    const quizOptionsEl = document.getElementById('quiz-options');
+    const quizQuestionBlock = document.getElementById('quiz-question-block');
+    const quizResultBlock = document.getElementById('quiz-result-block');
+    const quizResultEmoji = document.getElementById('quiz-result-emoji');
+    const quizResultText = document.getElementById('quiz-result-text');
+    const quizScoreText = document.getElementById('quiz-score-text');
+    const quizRetryBtn = document.getElementById('quiz-retry-btn');
+    const quizCloseBtn = document.getElementById('quiz-close-btn');
+
+    const quizQuestions = [
+      {
+        q: 'What is the one thing that makes me smile the most?',
+        options: ['A good meal', 'Your message in the morning', 'My favorite song', 'A quiet evening'],
+        correct: 1,
+        feedback: 'Your morning message is truly the highlight of my day ☀️💖'
+      },
+      {
+        q: 'If we could travel anywhere together right now, where would I choose?',
+        options: ['Paris, France', 'Maldives', 'Northern Lights in Norway', 'Lahore & the old city'],
+        correct: 3,
+        feedback: 'Nothing beats discovering beautiful places close to home, together! 🏩✨'
+      },
+      {
+        q: 'What is my love language?',
+        options: ['Words of Affirmation', 'Quality Time', 'Acts of Service', 'Physical Touch'],
+        correct: 1,
+        feedback: 'Every moment just being with you is everything to me. Quality time! ⏰💖'
+      },
+      {
+        q: 'What kind of date night do I secretly love the most?',
+        options: ['Rooftop dinner', 'Movie at home with snacks', 'Street food walk', 'Fine dining restaurant'],
+        correct: 1,
+        feedback: 'Cozy movie nights with snacks and no one else — pure heaven! 🍿❤️'
+      },
+      {
+        q: 'What do I notice first about you?',
+        options: ['Your eyes', 'Your smile', 'The way you laugh', 'Your kindness'],
+        correct: 2,
+        feedback: 'The way you laugh — it’s the most beautiful thing I’ve ever seen! 😂💖'
+      },
+      {
+        q: 'Which emoji describes how I feel when I see your name pop up on my phone?',
+        options: ['😐 Calm', '🤔 Curious', '🥰 Butterflies', '😴 Sleepy'],
+        correct: 2,
+        feedback: 'Every single time — instant butterflies! You do something magical to me. 🦋✨'
+      },
+      {
+        q: 'What is the one song that always makes me think of you?',
+        options: ['Tum Hi Ho', 'Perfect by Ed Sheeran', 'Tera Ban Jaunga', 'Lag Ja Gale'],
+        correct: 1,
+        feedback: '“Perfect” — because that’s exactly what you are to me. 🎵💖'
+      },
+      {
+        q: 'What would be the perfect way to spend a Sunday morning together?',
+        options: ['Sleeping in late', 'Long drive with music', 'Cooking breakfast together', 'Walking somewhere beautiful'],
+        correct: 0,
+        feedback: 'Sleeping in, no plans, just us — honestly my dream Sunday. ☕🛀'
+      },
+      {
+        q: 'Which of these moments would make me the happiest?',
+        options: ['You bringing me food randomly', 'A surprise visit', 'A voice note just saying hi', 'A long call at midnight'],
+        correct: 2,
+        feedback: 'A random voice note from you — short, sweet, and makes my whole week! 📩💖'
+      },
+      {
+        q: 'How do I describe you to my heart?',
+        options: ['My best friend', 'My home', 'My calm after chaos', 'All of the above'],
+        correct: 3,
+        feedback: 'All of the above, always — you are everything at once, Iqra. 🌌💖'
+      }
+    ];
+
+    let quizCurrentQ = 0;
+    let quizScore = 0;
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[quizCurrentQ];
+      quizQNumber.textContent = `Question ${quizCurrentQ + 1} of ${quizQuestions.length}`;
+      quizQuestion.textContent = q.q;
+      quizOptionsEl.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-secondary';
+        btn.style.cssText = 'width: 100%; text-align: left; border-radius: 14px; padding: 12px 16px; font-size: 0.9rem; justify-content: flex-start;';
+        btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+        btn.onclick = function() {
+          // Disable all buttons
+          quizOptionsEl.querySelectorAll('button').forEach(b => b.setAttribute('disabled', 'true'));
+
+          if (idx === q.correct) {
+            btn.style.background = '#dcfce7';
+            btn.style.borderColor = '#16a34a';
+            btn.style.color = '#166534';
+            quizScore++;
+          } else {
+            btn.style.background = '#fee2e2';
+            btn.style.borderColor = '#dc2626';
+            btn.style.color = '#991b1b';
+            // Highlight correct
+            quizOptionsEl.querySelectorAll('button')[q.correct].style.background = '#dcfce7';
+            quizOptionsEl.querySelectorAll('button')[q.correct].style.borderColor = '#16a34a';
+          }
+
+          // Brief feedback
+          const fb = document.createElement('p');
+          fb.style.cssText = 'margin-top: 10px; font-size: 0.85rem; color: var(--primary-rose); font-weight: 700; font-style: italic;';
+          fb.textContent = q.feedback;
+          quizOptionsEl.appendChild(fb);
+
+          setTimeout(() => {
+            quizCurrentQ++;
+            if (quizCurrentQ < quizQuestions.length) {
+              renderQuizQuestion();
+            } else {
+              showQuizResult();
+            }
+          }, 1800);
+        };
+        quizOptionsEl.appendChild(btn);
+      });
+    }
+
+    function launchHeartBurst() {
+      // Full-screen heart particles from multiple origins
+      const origins = [
+        [window.innerWidth * 0.25, window.innerHeight * 0.5],
+        [window.innerWidth * 0.5,  window.innerHeight * 0.4],
+        [window.innerWidth * 0.75, window.innerHeight * 0.5]
+      ];
+      origins.forEach(([x, y]) => {
+        for (let i = 0; i < 55; i++) {
+          confettiParticles.push(new ConfettiParticle(x, y));
+        }
+      });
+      animateConfetti();
+    }
+
+    function showQuizResult() {
+      quizQuestionBlock.style.display = 'none';
+      quizResultBlock.style.display = 'block';
+
+      const total = quizQuestions.length;
+      const pct = quizScore / total;
+      const percentage = Math.round(pct * 100);
+
+      // Score bar
+      let scoreBar = document.getElementById('quiz-score-bar-wrap');
+      if (!scoreBar) {
+        scoreBar = document.createElement('div');
+        scoreBar.id = 'quiz-score-bar-wrap';
+        scoreBar.style.cssText = 'margin: 10px 0 18px 0;';
+        scoreBar.innerHTML = `
+          <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 800; color: var(--deep-plum); margin-bottom: 6px;">
+            <span>Your Score</span><span id="quiz-pct-label">0%</span>
+          </div>
+          <div style="background: #f1f5f9; border-radius: 99px; height: 12px; overflow: hidden;">
+            <div id="quiz-score-bar" style="height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #e11d48, #f472b6); transition: width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);"></div>
+          </div>
+        `;
+        quizResultBlock.insertBefore(scoreBar, quizResultBlock.firstChild);
+      }
+
+      // Update score bar with animation
+      setTimeout(() => {
+        document.getElementById('quiz-score-bar').style.width = `${percentage}%`;
+        document.getElementById('quiz-pct-label').textContent = `${percentage}%`;
+      }, 100);
+
+      // Score badge
+      quizScoreText.innerHTML = `<strong style="font-size: 1.1rem; color: var(--primary-rose);">🏆 ${quizScore} / ${total}</strong> &nbsp; <span style="font-size: 0.9rem;">correct answers</span>`;
+
+      // Tiered results — love message + emoji based on score
+      if (pct === 1) {
+        // Perfect
+        quizResultEmoji.textContent = '🎉💖✨';
+        quizResultText.innerHTML = `<strong style="font-size:1.25rem; font-family: var(--font-heading); color: var(--deep-plum);">Perfect 10/10, Iqra! 🌟</strong><br>
+        <span style="font-size:0.95rem; color:var(--text-muted); line-height:1.7;">
+          You know me better than I know myself. Every answer showed me how deeply you pay attention — that is one of the things I love most about you.<br><br>
+          You didn't just answer questions, Iqra. You answered my heart. 💖<br><br>
+          <em>"The best kind of love is the kind that makes you a better person without changing who you are."</em>
+        </span>`;
+        setTimeout(() => launchHeartBurst(), 300);
+        setTimeout(() => launchHeartBurst(), 1200);
+      } else if (pct >= 0.8) {
+        // Excellent
+        quizResultEmoji.textContent = '💕🌸😍';
+        quizResultText.innerHTML = `<strong style="font-size:1.2rem; font-family: var(--font-heading); color: var(--deep-plum);">Incredible, Iqra! ${quizScore}/${total} ✨</strong><br>
+        <span style="font-size:0.95rem; color:var(--text-muted); line-height:1.7;">
+          You pay attention in ways no one else does. The small things, the quiet moments — you notice all of them.<br><br>
+          Honestly? That tells me you care. And I could not ask for anything more beautiful. 🌸💖
+        </span>`;
+        setTimeout(() => launchHeartBurst(), 300);
+      } else if (pct >= 0.6) {
+        // Great
+        quizResultEmoji.textContent = '💖😊🌷';
+        quizResultText.innerHTML = `<strong style="font-size:1.2rem; font-family: var(--font-heading); color: var(--deep-plum);">Great job, Iqra! ${quizScore}/${total} 🌷</strong><br>
+        <span style="font-size:0.95rem; color:var(--text-muted); line-height:1.7;">
+          We're still writing our story — and that's the most exciting part. Every day together means another page of discovering each other. 📖✨
+        </span>`;
+      } else if (pct >= 0.4) {
+        // Okay
+        quizResultEmoji.textContent = '😄💛🤍';
+        quizResultText.innerHTML = `<strong style="font-size:1.2rem; font-family: var(--font-heading); color: var(--deep-plum);">Good try! ${quizScore}/${total} 💛</strong><br>
+        <span style="font-size:0.95rem; color:var(--text-muted); line-height:1.7;">
+          Don't worry — we have plenty of time to learn every little detail about each other. That's what I'm most looking forward to. 🤗
+        </span>`;
+      } else {
+        // Low
+        quizResultEmoji.textContent = '😂❤️';
+        quizResultText.innerHTML = `<strong style="font-size:1.2rem; font-family: var(--font-heading); color: var(--deep-plum);">That's okay, ${quizScore}/${total} — I still choose you! 💖</strong><br>
+        <span style="font-size:0.95rem; color:var(--text-muted); line-height:1.7;">
+          Love isn't a quiz — and you've already passed the only test that matters: You said yes. ✨<br><br>
+          <em>"Being deeply loved by someone gives you strength, while loving someone deeply gives you courage."</em>
+        </span>`;
+      }
+
+      triggerConfetti();
+    }
+
+    function resetQuiz() {
+      quizCurrentQ = 0;
+      quizScore = 0;
+      quizQuestionBlock.style.display = 'block';
+      quizResultBlock.style.display = 'none';
+      renderQuizQuestion();
+    }
+
+    quizRetryBtn.addEventListener('click', resetQuiz);
+    quizCloseBtn.addEventListener('click', () => quizModal.classList.remove('active'));
+
+    // Add quiz button to Screen 1
+    const quizTriggerBtn = document.createElement('button');
+    quizTriggerBtn.className = 'btn btn-secondary';
+    quizTriggerBtn.style.cssText = 'font-size: 0.88rem; padding: 10px 20px; margin-top: 10px;';
+    quizTriggerBtn.textContent = '🧠 Take the "Know Us?" Quiz';
+    quizTriggerBtn.addEventListener('click', () => {
+      resetQuiz();
+      quizModal.classList.add('active');
+    });
+    document.getElementById('screen-1').appendChild(quizTriggerBtn);
   </script>
 </body>
 </html>
