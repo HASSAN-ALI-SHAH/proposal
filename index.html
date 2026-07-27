@@ -928,7 +928,7 @@
            SCREEN 1: THE PROPOSAL
            =================================================================== -->
       <div class="screen active" id="screen-1">
-        <div class="badge">💖 A Special Question</div>
+        <div class="badge">💖 A Special Question from Hassan Ali Shah</div>
         <h1 class="stylish-title">Iqra, will you be my girlfriend?</h1>
         <p class="subhead">You bring so much magic into my life. Every day with you is my favorite day. Will you make me the happiest person and be mine?</p>
 
@@ -1144,7 +1144,7 @@
 
         <div class="ticket-card" id="ticket-pass">
           <div class="ticket-header">
-            <span class="ticket-title">Iqra & Me • VIP Date Pass</span>
+            <span class="ticket-title">Iqra & Hassan Ali Shah • VIP Date Pass</span>
             <span class="ticket-stamp">CONFIRMED</span>
           </div>
 
@@ -1189,7 +1189,7 @@
           </div>
 
           <div class="ticket-footer-note">
-            Can't wait to see you soon, Iqra. 💕
+            Can't wait to see you soon, Iqra. — Yours, Hassan Ali Shah 💕
           </div>
         </div>
 
@@ -1213,7 +1213,7 @@
       <div class="modal-icon">🎉</div>
       <h2 class="heading-serif" style="color: var(--primary-rose); margin-bottom: 8px;">Congratulations! 🎉</h2>
       <p class="subhead" style="margin-bottom: 24px; color: var(--text-dark); font-weight: 500;">
-        Thank you for saying yes, Iqra. This means the world to me. I promise to make our time together truly magical! 💖
+        Thank you for saying yes, Iqra. This means the world to me. I promise to make our time together truly magical! — With all my love, Hassan Ali Shah 💖
       </p>
       <button id="modal-continue-btn" class="btn btn-yes" style="width: 100%;">Continue to Preferences ➔</button>
     </div>
@@ -1253,6 +1253,38 @@
       </div>
 
       <button id="close-dashboard-btn" class="btn btn-secondary" style="width: 100%;">Close Dashboard ✖</button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       SHARE IMAGE PREVIEW MODAL
+       ======================================================================= -->
+  <div class="modal-backdrop" id="share-preview-modal">
+    <div class="modal-card" style="max-width: 500px; padding: 28px 24px;">
+      <div class="modal-icon" style="font-size: 2.4rem; margin-bottom: 6px;">🖼️</div>
+      <h3 class="heading-serif" style="color: var(--primary-rose); margin-bottom: 4px;">Share Date Pass Image</h3>
+      <p class="subhead" style="margin-bottom: 16px; font-size: 0.88rem;">Your HD ticket is ready! Copy it and paste in WhatsApp 💖</p>
+
+      <!-- Ticket Image Preview -->
+      <div style="border-radius: 18px; overflow: hidden; box-shadow: 0 8px 32px rgba(225,29,72,0.18); margin-bottom: 18px; background: #fff0f3; line-height: 0;">
+        <img id="share-preview-img" src="" alt="Date Pass Preview" style="width: 100%; display: block; border-radius: 18px;">
+      </div>
+
+      <!-- Status/instruction text -->
+      <p id="share-status-text" style="font-size: 0.82rem; font-weight: 700; color: var(--primary-rose); margin-bottom: 14px; text-align: center;"></p>
+
+      <!-- Action buttons -->
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button id="share-copy-whatsapp-btn" class="btn btn-yes" style="width: 100%; font-size: 0.95rem;">
+          📋 Copy Image &amp; Open WhatsApp
+        </button>
+        <button id="share-download-only-btn" class="btn btn-secondary" style="width: 100%; font-size: 0.9rem;">
+          💾 Save Image to Device
+        </button>
+        <button id="share-close-btn" class="btn btn-outline" style="width: 100%; font-size: 0.85rem; margin-top: 4px;">
+          ✖ Close
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1907,17 +1939,136 @@
 
     updatePendingCount();
 
+    /* ─── Share Preview Modal ──────────────────────────────────── */
+    const sharePreviewModal     = document.getElementById('share-preview-modal');
+    const sharePreviewImg       = document.getElementById('share-preview-img');
+    const shareStatusText       = document.getElementById('share-status-text');
+    const shareCopyWhatsappBtn  = document.getElementById('share-copy-whatsapp-btn');
+    const shareDownloadOnlyBtn  = document.getElementById('share-download-only-btn');
+    const shareCloseBtn         = document.getElementById('share-close-btn');
+
+    let _shareBlobUrl  = null;
+    let _shareBlob     = null;
+    const PHONE_NUMBER = '923174674299';
+
+    // Close share modal
+    shareCloseBtn.addEventListener('click', () => {
+      sharePreviewModal.classList.remove('active');
+      if (_shareBlobUrl) { URL.revokeObjectURL(_shareBlobUrl); _shareBlobUrl = null; }
+    });
+
+    // Save image only
+    shareDownloadOnlyBtn.addEventListener('click', () => {
+      if (!_shareBlob) return;
+      const a = document.createElement('a');
+      a.download = 'Iqra_Date_Pass.png';
+      a.href = _shareBlobUrl;
+      a.click();
+    });
+
+    // Copy image to clipboard then open WhatsApp
+    shareCopyWhatsappBtn.addEventListener('click', async () => {
+      if (!_shareBlob) return;
+
+      // ── Mobile: native share sheet ──
+      const file = new File([_shareBlob], 'Iqra_Date_Pass.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'Our Date Pass 💖',
+            text: 'Hey Iqra! Here is our special date pass 💕'
+          });
+        } catch(e) { /* user dismissed */ }
+        return;
+      }
+
+      // ── Desktop: copy to clipboard → open WhatsApp → user pastes ──
+      try {
+        await navigator.clipboard.write([
+          new ClipboardItem({ 'image/png': _shareBlob })
+        ]);
+        shareStatusText.textContent = '✅ Image copied! Now paste it (Ctrl+V) in WhatsApp.';
+        shareStatusText.style.color = '#16a34a';
+        shareCopyWhatsappBtn.textContent = '💬 Open WhatsApp (paste the image)';
+      } catch(err) {
+        // Clipboard API failed — just download it
+        const a = document.createElement('a');
+        a.download = 'Iqra_Date_Pass.png';
+        a.href = _shareBlobUrl;
+        a.click();
+        shareStatusText.textContent = '📥 Image saved! Attach it in WhatsApp manually.';
+        shareStatusText.style.color = 'var(--primary-rose)';
+        shareCopyWhatsappBtn.textContent = '💬 Open WhatsApp';
+      }
+
+      // Open WhatsApp with a short message
+      setTimeout(() => {
+        const msg = encodeURIComponent(
+          `Hey Iqra! 💖 I have a surprise for you — check our VIP Date Pass! 🌹 — With love, Hassan Ali Shah`
+        );
+        window.open(`https://wa.me/${PHONE_NUMBER}?text=${msg}`, '_blank');
+      }, 600);
+    });
+
+    // ── Main button: capture ticket → show modal ──
     shareWhatsappBtn.addEventListener('click', () => {
-      const phoneNumber = '923174674299'; // 03174674299
-      const msg = encodeURIComponent(
-        `Hey! Iqra said YES to our date! 💖\n\n` +
-        `📅 Date: ${document.getElementById('sum-date').textContent}\n` +
-        `⏰ Time: ${document.getElementById('sum-time').textContent}\n` +
-        `📍 Place: ${state.selectedPlace}\n` +
-        `✨ Vibe: ${state.selectedVibe}\n\n` +
-        `Can't wait! 🥰`
-      );
-      window.open(`https://wa.me/${phoneNumber}?text=${msg}`, '_blank');
+      const ticket = document.getElementById('ticket-pass');
+      shareWhatsappBtn.textContent = '⏳ Preparing image...';
+      shareWhatsappBtn.setAttribute('disabled', 'true');
+
+      function captureAndShow() {
+        window.html2canvas(ticket, {
+          backgroundColor: '#ffffff',
+          scale: 3,
+          useCORS: true,
+          logging: false
+        }).then(canvas => {
+          canvas.toBlob(blob => {
+            _shareBlob = blob;
+            if (_shareBlobUrl) URL.revokeObjectURL(_shareBlobUrl);
+            _shareBlobUrl = URL.createObjectURL(blob);
+
+            // Show preview
+            sharePreviewImg.src = _shareBlobUrl;
+            shareStatusText.textContent = '';
+            shareCopyWhatsappBtn.textContent = '📋 Copy Image & Open WhatsApp';
+
+            // Mobile: swap button label to "Share directly"
+            const testFile = new File([blob], 'test.png', { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [testFile] })) {
+              shareCopyWhatsappBtn.textContent = '📤 Share Image to WhatsApp';
+              shareStatusText.textContent = 'Tap Share → choose WhatsApp to send the image 💖';
+              shareStatusText.style.color = 'var(--primary-rose)';
+            } else {
+              shareStatusText.textContent = 'Copy the image, open WhatsApp, then paste (Ctrl+V) in the chat 💖';
+              shareStatusText.style.color = 'var(--text-muted)';
+            }
+
+            sharePreviewModal.classList.add('active');
+            shareWhatsappBtn.innerHTML = '💬 Share via WhatsApp';
+            shareWhatsappBtn.removeAttribute('disabled');
+          }, 'image/png', 1.0);
+        }).catch(() => {
+          alert('Could not capture ticket. Please use the Download button and share manually. 💖');
+          shareWhatsappBtn.innerHTML = '💬 Share via WhatsApp';
+          shareWhatsappBtn.removeAttribute('disabled');
+        });
+      }
+
+      if (window.html2canvas) {
+        captureAndShow();
+      } else {
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+        script.onload = captureAndShow;
+        script.onerror = () => {
+          alert('Image share unavailable. Please use the Download button. 💖');
+          shareWhatsappBtn.innerHTML = '💬 Share via WhatsApp';
+          shareWhatsappBtn.removeAttribute('disabled');
+        };
+        document.head.appendChild(script);
+      }
     });
 
     restartBtn.addEventListener('click', () => {
@@ -2059,7 +2210,7 @@ I want you to know that choosing you is the easiest and most beautiful decision 
 This proposal isn't just a question. It's a promise — to show up for you, to make you laugh, to be someone you can always count on. Whatever adventure life takes us on, I want to live it together with you.
 
 Yours always and always,
-💖`;
+Hassan Ali Shah 💖`;
 
     let typewriterInterval = null;
 
